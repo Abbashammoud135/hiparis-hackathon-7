@@ -1,0 +1,33 @@
+
+# Data manipulation
+numpy
+pandas
+scipy
+pyarrow
+openpyxl
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Machine Learning
+scikit-learn
+xgboost
+lightgbm
+imbalanced-learn
+
+# Deep Learning
+torch
+torchvision
+
+# Jupyter and development
+jupyter
+ipykernel
+joblib
+tqdm
+
+# Deployment and APIs
+streamlit
+fastapi
+uvicorn
