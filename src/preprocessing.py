@@ -77,7 +77,7 @@ def detect_column_types(df):
 
     numerical = df.select_dtypes(
         include=np.number
-    ).columns.tolist()
+    ).columns.tolist()  
 
     categorical = df.select_dtypes(
         include=["object", "category", "bool"]
