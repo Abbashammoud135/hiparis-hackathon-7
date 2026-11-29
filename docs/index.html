@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emotion in Parliament — Hi!ckathon #7</title>
+<meta name="description" content="Measuring the valence and arousal of 1.24 million parliamentary speeches without labels. Hi!ckathon #7, AI & Democracy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff;
+  --wash:#f3f5f8;
+  --ink:#1c1f26;
+  --muted:#5e6472;
+  --rule:#dfe2e8;
+  --accent:#2643c4;
+  --hot:#b42a35;
+  --assemblee:#b42a35;
+  --senat:#7a3e8f;
+  --uk:#1e6b4e;
+  --us:#23407f;
+  --italy:#c9821c;
+  --measure:42rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Public Sans",system-ui,sans-serif;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-size:clamp(2.4rem,5.6vw,4.1rem);letter-spacing:-.035em}
+h2{font-size:clamp(1.7rem,3vw,2.25rem);margin-bottom:1rem}
+h3{font-size:1.2rem;letter-spacing:-.01em;margin-bottom:.4rem}
+p{margin:0 0 1rem;max-width:var(--measure)}
+.lede{font-size:1.25rem;line-height:1.5;color:var(--ink);max-width:38rem}
+.muted{color:var(--muted)}
+small,.note{font-size:.875rem;color:var(--muted)}
+
+/* ---------- layout ---------- */
+.shell{max-width:1180px;margin:0 auto;padding:0 1.5rem;display:grid;grid-template-columns:190px minmax(0,1fr);gap:4rem}
+nav.toc{position:sticky;top:0;align-self:start;height:100vh;padding:2.2rem 0;display:flex;flex-direction:column;gap:1.6rem}
+.brand{font-weight:800;font-size:1rem;letter-spacing:-.01em;line-height:1.25;color:var(--ink);text-decoration:none}
+.brand span{display:block;font-weight:500;color:var(--muted);font-size:.85rem;letter-spacing:0}
+nav.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.15rem}
+nav.toc a.sec{display:block;padding:.3rem 0 .3rem .8rem;border-left:2px solid var(--rule);color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500}
+nav.toc a.sec:hover{color:var(--ink)}
+nav.toc a.sec.on{color:var(--ink);border-left-color:var(--accent);font-weight:600}
+main{padding:2.2rem 0 5rem;min-width:0}
+section{padding:4.5rem 0 1rem;border-top:1px solid var(--rule)}
+section:first-of-type{border-top:0;padding-top:1rem}
+
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:3rem;align-items:center;min-height:min(78vh,720px)}
+.hero h1{margin-bottom:1.4rem}
+.facts{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;margin-top:1.8rem;padding:0;list-style:none;font-size:.95rem;color:var(--muted)}
+.facts b{color:var(--ink);font-weight:700}
+.plane{width:100%;height:auto;display:block}
+.plane text{font-family:"Public Sans",sans-serif}
+
+/* ---------- generic blocks ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;margin:2rem 0}
+.task{padding:1.4rem 1.5rem;background:var(--wash);border-radius:6px}
+.task p{margin:0}
+.task .who{font-size:.85rem;color:var(--muted);margin-top:.8rem}
+blockquote{margin:2rem 0;padding:0 0 0 1.3rem;border-left:3px solid var(--hot);font-size:1.2rem;line-height:1.45;max-width:36rem}
+blockquote cite{display:block;font-style:normal;font-size:.875rem;color:var(--muted);margin-top:.5rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:2rem 0 1rem;max-width:44rem}
+.stats div{border-top:2px solid var(--ink);padding-top:.6rem}
+.stats strong{display:block;font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:.9rem;color:var(--muted);line-height:1.4;display:block}
+
+table{border-collapse:collapse;width:100%;max-width:46rem;font-size:.95rem;margin:1.2rem 0 1.6rem}
+th,td{text-align:left;padding:.55rem .8rem .55rem 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:.85rem}
+td.num,th.num{text-align:right}
+.dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.5rem;vertical-align:.05em}
+
+/* ---------- heatmap ---------- */
+.explorer{margin:2rem 0}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.chip{font:inherit;font-size:.9rem;font-weight:600;padding:.4rem .85rem;border-radius:99px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.heat-wrap{overflow-x:auto}
+#heat{display:block;min-width:640px;width:100%;height:auto}
+#heat text{font-family:"Public Sans",sans-serif}
+.legend{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--muted);margin-top:.6rem}
+.legend .bar{width:180px;height:10px;border-radius:3px;background:linear-gradient(90deg,#2643c4,#f4f5f7,#b42a35)}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:.85rem;padding:.45rem .65rem;border-radius:4px;opacity:0;transition:opacity .1s;z-index:10;max-width:16rem}
+.flag{display:inline-block;font-size:.8rem;font-weight:700;color:var(--hot);border:1px solid var(--hot);border-radius:4px;padding:.05rem .45rem;margin-left:.5rem;vertical-align:.15em}
+
+.steps{padding-left:1.2rem;max-width:var(--measure)}
+.steps li{margin-bottom:.6rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin:1.6rem 0}
+.grid3 h3{font-size:1.05rem}
+.grid3 p{font-size:.95rem}
+.limits{list-style:none;padding:0;max-width:var(--measure)}
+.limits li{padding:.8rem 0;border-bottom:1px solid var(--rule)}
+.limits li b{display:block}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(11rem,1fr));gap:1.2rem;margin:1.6rem 0;max-width:48rem}
+.team div{border-top:2px solid var(--ink);padding-top:.6rem}
+.team b{display:block}
+.team span{font-size:.9rem;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1.4rem;font-size:.875rem;color:var(--muted)}
+footer p{max-width:none}
+
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0}
+  nav.toc{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;gap:1rem;padding:.7rem 0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);z-index:5;border-bottom:1px solid var(--rule);overflow-x:auto}
+  .brand span{display:none}
+  nav.toc ol{flex-direction:row;gap:.2rem}
+  nav.toc a.sec{border-left:0;border-bottom:2px solid transparent;padding:.25rem .55rem;white-space:nowrap}
+  nav.toc a.sec.on{border-bottom-color:var(--accent)}
+  .hero{grid-template-columns:1fr;min-height:0;padding-top:1.5rem}
+  .hero .plane{max-width:420px}
+  .two,.grid3{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:520px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <nav class="toc" aria-label="Sections">
+    <a class="brand" href="#top">Emotion in Parliament<span>Hi!ckathon #7, team TEAM_NAME</span></a>
+    <ol>
+      <li><a class="sec" href="#problem">The problem</a></li>
+      <li><a class="sec" href="#data">The data</a></li>
+      <li><a class="sec" href="#task2">Our approach</a></li>
+      <li><a class="sec" href="#findings">Findings</a></li>
+      <li><a class="sec" href="#frugal">Frugal, robust, fair</a></li>
+      <li><a class="sec" href="#limits">Limits</a></li>
+      <li><a class="sec" href="#team">Team</a></li>
+    </ol>
+  </nav>
+
+  <main id="top">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" aria-labelledby="h-hero">
+      <div>
+        <h1 id="h-hero">Which debates are heating up?</h1>
+        <p class="lede">Some topics are emotional by nature. We looked for the ones becoming more emotional than their subject explains, across ten themes, four chambers and three decades of parliamentary speeches.</p>
+        <ul class="facts">
+          <li><b>1.24 M</b> speeches</li>
+          <li><b>4</b> chambers, 3 languages</li>
+          <li><b>1988–2026</b></li>
+          <li><b>10</b> themes</li>
+        </ul>
+      </div>
+      <svg class="plane" viewBox="0 0 400 400" role="img" aria-labelledby="plane-t plane-d">
+        <title id="plane-t">The valence–arousal plane</title>
+        <desc id="plane-d">Horizontal axis is valence, from negative to positive. Vertical axis is arousal, from calm to intense. Angry speech sits top left, enthusiastic top right, gloomy bottom left, calm and constructive bottom right.</desc>
+        <rect x="40" y="20" width="340" height="340" fill="#f3f5f8" rx="6"/>
+        <rect x="40" y="20" width="170" height="170" fill="#b42a35" opacity=".09" rx="6"/>
+        <line x1="210" y1="20" x2="210" y2="360" stroke="#c9cdd6"/>
+        <line x1="40" y1="190" x2="380" y2="190" stroke="#c9cdd6"/>
+        <g font-size="15" font-weight="700" fill="#1c1f26">
+          <text x="58" y="50">Angry</text>
+          <text x="362" y="50" text-anchor="end">Enthusiastic</text>
+          <text x="58" y="342">Gloomy</text>
+          <text x="362" y="342" text-anchor="end">Calm, constructive</text>
+        </g>
+        <g font-size="12" fill="#5e6472">
+          <text x="58" y="68">“This is a scandal!”</text>
+          <text x="362" y="68" text-anchor="end">“A historic victory!”</text>
+          <text x="58" y="324">“Nothing has changed.”</text>
+          <text x="362" y="324" text-anchor="end">“I thank the minister.”</text>
+        </g>
+        <g font-size="12.5" font-weight="600" fill="#5e6472">
+          <text x="210" y="385" text-anchor="middle">Valence: negative → positive</text>
+          <text transform="translate(22 190) rotate(-90)" text-anchor="middle">Arousal: calm → intense</text>
+        </g>
+        <circle id="probe" cx="120" cy="88" r="7" fill="#b42a35"/>
+      </svg>
+    </section>
+
+    <!-- ===================== PROBLEM ===================== -->
+    <section id="problem" aria-labelledby="h-problem">
+      <h2 id="h-problem">The problem</h2>
+      <p>Representative democracy was built to aggregate interests. Increasingly, what it receives is raw emotion. Research by Yann Algan and colleagues, which framed this year’s challenge, puts numbers on the shift in the French National Assembly and on social media.</p>
+      <div class="stats">
+        <div><strong>27% → 40%</strong><span>of Assembly speeches use an emotional register (2007 to 2022)</span></div>
+        <div><strong>×6</strong><span>polarisation index of Assembly debates since 2007</span></div>
+        <div><strong>×2</strong><span>share of anger in French political conversations on X since 2018</span></div>
+      </div>
+      <p class="note">Sources: Algan, Subtil &amp; Renault, <i>La fièvre parlementaire</i> (2025); Algan &amp; Renault, <i>La France sous nos tweets</i>. As presented at the Hi!ckathon #7 opening.</p>
+      <p>But a rise in emotion can mean two very different things. Parliament may be talking more about subjects that are heated by nature, or the same subjects may be debated with more heat than before. Only the second points to a change in how democracy deliberates.</p>
+      <div class="task">
+        <h3>Our question</h3>
+        <p>On which topics is emotionality increasing, beyond what the topic alone explains, and does the answer hold in every parliament?</p>
+      </div>
+    </section>
+
+    <!-- ===================== DATA ===================== -->
+    <section id="data" aria-labelledby="h-data">
+      <h2 id="h-data">The data</h2>
+      <p>Speeches from four chambers, balanced by design: each chamber contributes the same number of speeches, plus Italian speeches for comparison.</p>
+      <table>
+        <thead><tr><th>Chamber</th><th>Period</th><th class="num">Speeches</th></tr></thead>
+        <tbody>
+          <tr><td><span class="dot" style="background:var(--assemblee)"></span>French National Assembly</td><td>2007–2024</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--senat)"></span>French Senate</td><td>1996–2026</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--uk)"></span>UK House of Commons</td><td>1988–2019</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--us)"></span>US Congress</td><td>1994–2024</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--italy)"></span>Italian Parliament</td><td>2006 onward</td><td class="num">comparison only</td></tr>
+        </tbody>
+      </table>
+      <p>Each speech comes with its text, date and 214 pre-computed measures of style, vocabulary and rhetoric.</p>
+      <table>
+        <thead><tr><th>Family</th><th>What it measures</th><th class="num">Columns</th></tr></thead>
+        <tbody>
+          <tr><td>Style</td><td>Length, sentences, punctuation, question and exclamation marks</td><td class="num">29</td></tr>
+          <tr><td>Lexicon</td><td>NRC valence, arousal and dominance of each word, averaged and spread</td><td class="num">32</td></tr>
+          <tr><td>Embedding</td><td>Mean GloVe vector of the speech, 50 dimensions</td><td class="num">50</td></tr>
+          <tr><td>Chamber cues</td><td>Pronouns, negation, applause, laughter and interruption markers</td><td class="num">37</td></tr>
+          <tr><td>Discourse</td><td>Hedging, confrontation, intensifiers, politeness</td><td class="num">38</td></tr>
+          <tr><td>Context</td><td>Emotion words after a negation, before a “!”, high-arousal negatives</td><td class="num">28</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Lexicon, embedding, discourse and context measures are computed on an English translation of each speech. That matters for cross-country comparisons; see <a href="#limits">Limits</a>.</p>
+    </section>
+
+    <!-- ===================== TASK 2 ===================== -->
+    <section id="task2" aria-labelledby="h-task2">
+      <h2 id="h-task2">Our approach</h2>
+      <p>Immigration will always run hotter than budget procedure. So instead of comparing themes with each other, we compare each theme with itself: its usual emotional level in a given chamber, and how far each year departs from it.</p>
+      <ol class="steps">
+        <li><b>Tag themes.</b> Each speech is matched to the ten themes using the provided keyword dictionaries in its own language. Terms flagged as ambiguous need extra context before they count.</li>
+        <li><b>Score every speech</b> for valence and arousal on one shared scale, so chambers can be compared.</li>
+        <li><b>Remove what the topic explains.</b> TODO: describe the control (theme and chamber baselines, speech length, speaker role…).</li>
+        <li><b>Track the residual over time</b> for each theme and chamber. A theme “heats up” when its residual emotionality rises year after year.</li>
+      </ol>
+
+      <div class="explorer">
+        <h3>Explore by chamber <span class="flag" id="ph-flag">Placeholder values</span></h3>
+        <p class="note">Each cell is a theme in one year. Red means more emotional than that theme usually is in this chamber, blue means calmer. Hover or tap a cell for details.</p>
+        <div class="controls" role="group" aria-label="Chamber">
+          <button class="chip" data-src="assemblee" aria-pressed="true">National Assembly</button>
+          <button class="chip" data-src="senat" aria-pressed="false">Senate</button>
+          <button class="chip" data-src="uk" aria-pressed="false">UK Commons</button>
+          <button class="chip" data-src="us" aria-pressed="false">US Congress</button>
+        </div>
+        <div class="controls" role="group" aria-label="Dimension">
+          <button class="chip" data-dim="arousal" aria-pressed="true">Arousal</button>
+          <button class="chip" data-dim="valence" aria-pressed="false">Valence (negativity)</button>
+        </div>
+        <div class="heat-wrap"><svg id="heat" role="img" aria-label="Heatmap of residual emotionality by theme and year"></svg></div>
+        <div class="legend"><span>Calmer than usual</span><span class="bar"></span><span>More heated than usual</span></div>
+      </div>
+
+    </section>
+
+    <section id="findings" aria-labelledby="h-findings">
+      <h2 id="h-findings">What we found</h2>
+      <ul class="limits">
+        <li><b>TODO: finding 1</b>e.g. which theme heats up the most, by how much, in which chamber.</li>
+        <li><b>TODO: finding 2</b>e.g. a theme that stays calm despite its subject.</li>
+        <li><b>TODO: finding 3</b>e.g. whether the trend holds in every parliament.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== FRUGAL ===================== -->
+    <section id="frugal" aria-labelledby="h-frugal">
+      <h2 id="h-frugal">Frugal, robust, fair</h2>
+      <div class="grid3">
+        <div>
+          <h3>Frugal</h3>
+          <p>Theme tagging is keyword matching and the trend analysis is a set of averages and regressions: everything runs on a laptop CPU, with no large model to train. TODO: runtime.</p>
+        </div>
+        <div>
+          <h3>Robust</h3>
+          <p>A trend only counts if it survives the topic control and shows up over several consecutive years, not in a single unusual session. TODO: other checks (length, speaker role…).</p>
+        </div>
+        <div>
+          <h3>Fair across chambers</h3>
+          <p>Each chamber is compared with its own baseline, and themes are tagged with dictionaries in each speech’s own language, so no parliament is judged by another’s habits.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LIMITS ===================== -->
+    <section id="limits" aria-labelledby="h-limits">
+      <h2 id="h-limits">Limits and next steps</h2>
+      <ul class="limits">
+        <li><b>Emotion scores are estimates.</b>Valence and arousal come from a model, not from human annotation, so small year-to-year moves should be read with caution.</li>
+        <li><b>Translation sits between us and the speech.</b>Most measures are computed on an English translation, which can flatten emotion differently in each language.</li>
+        <li><b>Words are not tone.</b>Applause, laughter and interruptions appear only as transcript markers; delivery, irony and context are invisible.</li>
+        <li><b>Keywords are blunt.</b>A theme dictionary catches a mention, not whether the speech is about that theme.</li>
+        <li><b>Next:</b>score the Italian speeches for a fifth comparison, and test whether shifts line up with elections and crises.</li>
+      </ul>
+    </section>
+
+    <!-- ===================== TEAM ===================== -->
+    <section id="team" aria-labelledby="h-team">
+      <h2 id="h-team">Team</h2>
+      <div class="team">
+        <div><b>Paul Rivaud</b><span>École des Ponts ParisTech</span></div>
+        <div><b>TODO Name</b><span>School</span></div>
+        <div><b>TODO Name</b><span>School</span></div>
+        <div><b>TODO Name</b><span>School</span></div>
+      </div>
+      <div class="links">
+        <a class="btn" href="TODO_REPO_URL">Code on GitHub</a>
+        <a class="btn ghost" href="TODO_PAPER_URL">Scientific paper (PDF)</a>
+        <a class="btn ghost" href="TODO_WHITEBOOK_URL">White Book (PDF)</a>
+      </div>
+      <footer>
+        <p>Built for Hi!ckathon #7, AI &amp; Democracy, organised by <a href="https://www.hi-paris.fr">Hi! PARIS</a> at ENSTA, 27–30 November 2026. Theme guided by Prof. Yann Algan (HEC Paris). Code shared under the <a href="https://github.com/hi-paris">Hi!ckathon #7 repository</a>.</p>
+      </footer>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   RESULTS — replace with real numbers.
+   heat[source][dim] = array over THEMES, each an array over YEARS
+   of residual emotionality (in standard deviations, ~ -2..2).
+   Set PLACEHOLDER = false once real values are in.
+   ============================================================ */
+const PLACEHOLDER = true;
+const THEMES = ["Economy & jobs","Public finances","Pensions & welfare","Immigration & asylum","Europe & sovereignty","Climate & energy","Health & pandemic","Institutions & democracy","Foreign affairs & defence","Digital, AI & media"];
+const RANGES = {assemblee:[2007,2024],senat:[1996,2026],uk:[1988,2019],us:[1994,2024]};
+let HEAT = null; // e.g. HEAT = {assemblee:{arousal:[[...],...],valence:[[...],...]}, ...}
+
+/* ---------- placeholder generator (deterministic, clearly flagged) ---------- */
+function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
+function fakeHeat(){
+  const out={};let s=7;
+  for(const src in RANGES){out[src]={};
+    for(const dim of ["arousal","valence"]){const r=rng(s++);const [a,b]=RANGES[src];
+      out[src][dim]=THEMES.map((_,t)=>{const slope=(r()-.4)*.12;let v=0;return Array.from({length:b-a+1},(_,k)=>{v=.6*v+(r()-.5)*.9;return Math.max(-2,Math.min(2,slope*(k-(b-a)/2)+v))})})}}
+  return out;
+}
+if(!HEAT) HEAT = fakeHeat();
+document.getElementById("ph-flag").hidden = !PLACEHOLDER;
+
+/* ---------- nav highlight ---------- */
+const links=[...document.querySelectorAll("nav.toc a.sec")];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle("on",l.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("main section[id]").forEach(s=>io.observe(s));
+
+/* ---------- hero: one probe drifting across the plane ---------- */
+(function(){
+  const p=document.getElementById("probe");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const path=[[120,88],[300,90],[290,270],[110,280],[120,88]];let t0=null;const dur=9000;
+  const col=(x,y)=>x<210&&y<190?"#b42a35":"#2643c4";
+  function step(ts){if(!t0)t0=ts;const u=((ts-t0)%dur)/dur*(path.length-1);const i=Math.floor(u),f=u-i,e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
+    const [x1,y1]=path[i],[x2,y2]=path[i+1];const x=x1+(x2-x1)*e,y=y1+(y2-y1)*e;p.setAttribute("cx",x);p.setAttribute("cy",y);p.setAttribute("fill",col(x,y));requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+})();
+
+/* ---------- heatmap ---------- */
+(function(){
+  const svg=document.getElementById("heat"),tip=document.getElementById("tip");
+  let src="assemblee",dim="arousal";
+  const color=v=>{const t=Math.max(-1,Math.min(1,v/2));const a=[38,67,196],w=[244,245,247],h=[180,42,53];const c=t<0?a:h,k=Math.abs(t);
+    return`rgb(${w.map((x,i)=>Math.round(x+(c[i]-x)*k)).join(",")})`};
+  function draw(){
+    const [a,b]=RANGES[src],years=b-a+1,data=HEAT[src][dim];
+    const left=190,top=8,cw=Math.max(14,Math.min(28,560/years)),ch=26,W=left+cw*years+8,H=top+ch*THEMES.length+30;
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    let g="";
+    THEMES.forEach((th,t)=>{g+=`<text x="${left-10}" y="${top+t*ch+ch/2+4}" text-anchor="end" font-size="12.5" fill="#1c1f26">${th}</text>`;
+      data[t].forEach((v,k)=>{g+=`<rect x="${left+k*cw}" y="${top+t*ch}" width="${cw-2}" height="${ch-2}" rx="2" fill="${color(v)}" data-t="${t}" data-y="${a+k}" data-v="${v.toFixed(2)}" tabindex="-1"/>`})});
+    for(let y=a;y<=b;y++){if((y-a)%(years>25?5:3)===0)g+=`<text x="${left+(y-a)*cw+cw/2}" y="${H-10}" text-anchor="middle" font-size="11.5" fill="#5e6472">${y}</text>`}
+    svg.innerHTML=g;
+  }
+  svg.addEventListener("pointermove",e=>{const r=e.target.closest("rect");if(!r){tip.style.opacity=0;return}
+    const v=+r.dataset.v;tip.innerHTML=`<b>${THEMES[r.dataset.t]}</b>, ${r.dataset.y}<br>${v>=0?"+":""}${v.toFixed(2)} σ vs. usual${PLACEHOLDER?"<br><i>placeholder</i>":""}`;
+    tip.style.left=Math.min(innerWidth-260,e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";tip.style.opacity=1});
+  svg.addEventListener("pointerleave",()=>tip.style.opacity=0);
+  document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+    const grp=c.dataset.src?"src":"dim";
+    document.querySelectorAll(`.chip[data-${grp}]`).forEach(x=>x.setAttribute("aria-pressed",x===c));
+    if(grp==="src")src=c.dataset.src;else dim=c.dataset.dim;draw()}));
+  draw();
+})();
+</script>
+</body>
+</html>
