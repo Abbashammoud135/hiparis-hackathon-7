@@ -1,0 +1,219 @@
+column,Family,zero_pct,nunique,status,reason
+id,META,0.0,,removed_metadata_id,"Identifier / raw metadata (preserved separately in metadata parquet, excluded from GMM input X)."
+clean_text,META,0.0,,removed_metadata_id,"Identifier / raw metadata (preserved separately in metadata parquet, excluded from GMM input X)."
+date,META,0.0,,removed_metadata_id,"Identifier / raw metadata (preserved separately in metadata parquet, excluded from GMM input X)."
+source,META,0.0,,removed_metadata_id,"Identifier / raw metadata (preserved separately in metadata parquet, excluded from GMM input X)."
+log_n_characters,A,0.0,2503.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+log_n_tokens,A,0.0,492.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+log_n_words,A,0.006,430.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+log_n_sentences,A,0.0,58.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+mean_word_length,A,0.006,50418.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+std_word_length,A,1.88,340848.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+median_word_length,A,0.006,32.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+max_word_length,A,0.006,27.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+mean_words_per_sentence,A,0.006,5595.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+std_words_per_sentence,A,28.124,99519.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+type_token_ratio,A,0.006,12959.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+hapax_type_fraction,A,0.039,4834.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+uppercase_word_fraction,A,64.639,2798.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=64.64%, nunique=2798); preserved separately for sensitivity comparison."
+numeric_token_fraction,A,64.079,5694.0,removed_high_zero_gt50,Exceeds 50% zero threshold (64.08% zeros) and represents non-emotional syntactic/structural rarity.
+question_density,A,77.317,1885.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=77.32%, nunique=1885); preserved separately for sensitivity comparison."
+exclamation_density,A,88.095,1320.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=88.09%, nunique=1320); preserved separately for sensitivity comparison."
+ellipsis_density,A,96.292,857.0,removed_high_zero_gt50,Exceeds 50% zero threshold (96.29% zeros) and represents non-emotional syntactic/structural rarity.
+period_density,A,16.634,6195.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+comma_density,A,30.601,7133.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+semicolon_density,A,93.887,1899.0,removed_high_zero_gt50,Exceeds 50% zero threshold (93.89% zeros) and represents non-emotional syntactic/structural rarity.
+colon_density,A,89.114,2061.0,removed_high_zero_gt50,Exceeds 50% zero threshold (89.11% zeros) and represents non-emotional syntactic/structural rarity.
+dash_density,A,69.123,3568.0,removed_high_zero_gt50,Exceeds 50% zero threshold (69.12% zeros) and represents non-emotional syntactic/structural rarity.
+quotation_density,A,49.675,6943.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+parenthesis_density,A,90.531,1859.0,removed_high_zero_gt50,Exceeds 50% zero threshold (90.53% zeros) and represents non-emotional syntactic/structural rarity.
+repeated_punctuation_density,A,98.85,707.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=98.85%, nunique=707); preserved separately for sensitivity comparison."
+question_present,A,77.317,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=77.32%, nunique=2); preserved separately for sensitivity comparison."
+exclamation_present,A,88.095,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=88.09%, nunique=2); preserved separately for sensitivity comparison."
+interruption_cue_present,A,99.597,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=99.60%, nunique=2); preserved separately for sensitivity comparison."
+negation_word_fraction,A,61.711,2799.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=61.71%, nunique=2799); preserved separately for sensitivity comparison."
+nrc_hit_count_log,B,0.758,350.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_word_coverage,B,0.758,13417.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_mean,B,0.004,368716.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_std,B,5.623,578629.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_min,B,0.798,917.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_max,B,0.004,800.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_median,B,0.004,2822.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_q10,B,0.005,12854.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_q90,B,0.004,12522.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_fraction_below_040,B,37.977,6129.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_fraction_above_060,B,14.387,9347.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_V_mean_abs_neutral,B,1.377,371519.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_mean,B,0.013,378331.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_std,B,5.499,583942.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_min,B,4.192,794.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_max,B,0.013,873.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_median,B,0.013,2497.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_q10,B,0.014,11265.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_q90,B,0.013,13305.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_fraction_below_040,B,12.924,8127.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_fraction_above_060,B,29.314,6411.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_A_mean_abs_neutral,B,1.26,351749.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_mean,B,0.0,365067.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_std,B,5.568,576534.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_min,B,0.044,902.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_max,B,0.0,860.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_median,B,0.0,2822.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_q10,B,0.0,11161.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_q90,B,0.0,14058.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_fraction_below_040,B,27.452,6001.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_fraction_above_060,B,8.589,9162.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+nrc_D_mean_abs_neutral,B,1.326,367633.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+glove_mean_00,D,0.033,659478.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_01,D,0.033,667064.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_02,D,0.033,669612.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_03,D,0.033,666694.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_04,D,0.033,655796.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_05,D,0.033,665897.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_06,D,0.033,658039.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_07,D,0.033,668836.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_08,D,0.033,667709.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_09,D,0.033,667544.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_10,D,0.033,670568.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_11,D,0.033,668554.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_12,D,0.033,658184.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_13,D,0.033,663750.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_14,D,0.033,659487.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_15,D,0.033,663170.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_16,D,0.033,667734.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_17,D,0.033,668442.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_18,D,0.033,666789.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_19,D,0.033,658604.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_20,D,0.033,669230.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_21,D,0.033,668365.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_22,D,0.033,665577.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_23,D,0.033,667643.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_24,D,0.033,669105.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_25,D,0.033,623646.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_26,D,0.033,659644.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_27,D,0.033,670454.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_28,D,0.033,669750.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_29,D,0.033,667847.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_30,D,0.033,611884.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_31,D,0.033,667935.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_32,D,0.033,659078.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_33,D,0.033,658015.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_34,D,0.033,670654.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_35,D,0.033,666838.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_36,D,0.033,668186.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_37,D,0.033,667476.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_38,D,0.033,670677.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_39,D,0.033,665706.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_40,D,0.033,661894.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_41,D,0.033,669650.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_42,D,0.033,670384.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_43,D,0.033,667191.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_44,D,0.033,667068.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_45,D,0.033,667501.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_46,D,0.033,659753.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_47,D,0.033,669564.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_48,D,0.033,670586.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+glove_mean_49,D,0.033,670473.0,excluded_glove_topic,Dense semantic word-embedding dimension (50D GloVe); captures topic content rather than emotional valence/arousal.
+native_first_singular_density,F,44.871,3959.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+native_first_plural_density,F,67.363,3872.0,removed_high_zero_gt50,Exceeds 50% zero threshold (67.36% zeros) and represents non-emotional syntactic/structural rarity.
+native_second_person_density,F,87.306,2545.0,removed_high_zero_gt50,Exceeds 50% zero threshold (87.31% zeros) and represents non-emotional syntactic/structural rarity.
+native_third_person_density,F,55.945,3897.0,removed_high_zero_gt50,Exceeds 50% zero threshold (55.94% zeros) and represents non-emotional syntactic/structural rarity.
+native_negations_density,F,62.103,3247.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=62.10%, nunique=3247); preserved separately for sensitivity comparison."
+native_obligation_density,F,86.835,1547.0,removed_high_zero_gt50,Exceeds 50% zero threshold (86.84% zeros) and represents non-emotional syntactic/structural rarity.
+native_possibility_density,F,80.095,1713.0,removed_high_zero_gt50,Exceeds 50% zero threshold (80.09% zeros) and represents non-emotional syntactic/structural rarity.
+native_uncertainty_density,F,96.03,820.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=96.03%, nunique=820); preserved separately for sensitivity comparison."
+native_certainty_density,F,93.715,940.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=93.72%, nunique=940); preserved separately for sensitivity comparison."
+native_contrast_density,F,75.003,1841.0,removed_high_zero_gt50,Exceeds 50% zero threshold (75.00% zeros) and represents non-emotional syntactic/structural rarity.
+native_cause_density,F,81.774,1510.0,removed_high_zero_gt50,Exceeds 50% zero threshold (81.77% zeros) and represents non-emotional syntactic/structural rarity.
+native_conditional_density,F,80.728,1632.0,removed_high_zero_gt50,Exceeds 50% zero threshold (80.73% zeros) and represents non-emotional syntactic/structural rarity.
+native_positive_frame_density,F,92.02,1270.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=92.02%, nunique=1270); preserved separately for sensitivity comparison."
+native_negative_frame_density,F,95.092,1126.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=95.09%, nunique=1126); preserved separately for sensitivity comparison."
+native_address_density,F,62.96,3229.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=62.96%, nunique=3229); preserved separately for sensitivity comparison."
+native_applause_cue,F,99.749,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=99.75%, nunique=2); preserved separately for sensitivity comparison."
+native_laughter_cue,F,99.958,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=99.96%, nunique=2); preserved separately for sensitivity comparison."
+native_interruption_cue,F,99.948,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=99.95%, nunique=2); preserved separately for sensitivity comparison."
+native_bracketed_stage_density,F,90.7,1560.0,removed_high_zero_gt50,Exceeds 50% zero threshold (90.70% zeros) and represents non-emotional syntactic/structural rarity.
+native_square_bracket_density,F,99.129,2359.0,removed_high_zero_gt50,Exceeds 50% zero threshold (99.13% zeros) and represents non-emotional syntactic/structural rarity.
+native_quote_character_fraction,F,94.347,6880.0,removed_high_zero_gt50,Exceeds 50% zero threshold (94.35% zeros) and represents non-emotional syntactic/structural rarity.
+native_punctuation_entropy,F,14.752,67361.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+native_question_sentence_fraction,F,77.317,206.0,removed_high_zero_gt50,Exceeds 50% zero threshold (77.32% zeros) and represents non-emotional syntactic/structural rarity.
+native_exclamation_sentence_fraction,F,88.095,120.0,removed_high_zero_gt50,Exceeds 50% zero threshold (88.09% zeros) and represents non-emotional syntactic/structural rarity.
+native_question_last_quarter,F,81.351,46.0,removed_high_zero_gt50,Exceeds 50% zero threshold (81.35% zeros) and represents non-emotional syntactic/structural rarity.
+native_exclamation_last_quarter,F,89.905,30.0,removed_high_zero_gt50,Exceeds 50% zero threshold (89.90% zeros) and represents non-emotional syntactic/structural rarity.
+native_nonascii_character_fraction,F,59.128,30860.0,removed_high_zero_gt50,Exceeds 50% zero threshold (59.13% zeros) and represents non-emotional syntactic/structural rarity.
+native_digit_character_fraction,F,64.079,35677.0,removed_high_zero_gt50,Exceeds 50% zero threshold (64.08% zeros) and represents non-emotional syntactic/structural rarity.
+native_long_word_fraction,F,22.21,8676.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+native_titlecase_word_fraction,F,2.374,15111.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+native_word_bigram_repetition,F,54.916,10909.0,removed_high_zero_gt50,Exceeds 50% zero threshold (54.92% zeros) and represents non-emotional syntactic/structural rarity.
+native_sentence_length_skew,F,41.989,265071.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+native_char_punctuation_fraction,F,0.01,45434.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+native_end_question,F,83.163,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=83.16%, nunique=2); preserved separately for sensitivity comparison."
+native_end_exclamation,F,90.554,2.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=90.55%, nunique=2); preserved separately for sensitivity comparison."
+native_question_first_quarter,F,98.43,36.0,removed_high_zero_gt50,Exceeds 50% zero threshold (98.43% zeros) and represents non-emotional syntactic/structural rarity.
+native_exclamation_first_quarter,F,98.931,29.0,removed_high_zero_gt50,Exceeds 50% zero threshold (98.93% zeros) and represents non-emotional syntactic/structural rarity.
+en_pronoun_i_density,G,43.661,4033.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+en_pronoun_we_density,G,66.864,3927.0,removed_high_zero_gt50,Exceeds 50% zero threshold (66.86% zeros) and represents non-emotional syntactic/structural rarity.
+en_pronoun_you_density,G,86.949,2624.0,removed_high_zero_gt50,Exceeds 50% zero threshold (86.95% zeros) and represents non-emotional syntactic/structural rarity.
+en_pronoun_they_density,G,77.858,3004.0,removed_high_zero_gt50,Exceeds 50% zero threshold (77.86% zeros) and represents non-emotional syntactic/structural rarity.
+en_possessive_density,G,59.073,3491.0,removed_high_zero_gt50,Exceeds 50% zero threshold (59.07% zeros) and represents non-emotional syntactic/structural rarity.
+en_negation_density,G,59.092,2660.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=59.09%, nunique=2660); preserved separately for sensitivity comparison."
+en_hedging_density,G,85.606,1459.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=85.61%, nunique=1459); preserved separately for sensitivity comparison."
+en_certainty_density,G,92.819,946.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=92.82%, nunique=946); preserved separately for sensitivity comparison."
+en_obligation_density,G,79.11,1897.0,removed_high_zero_gt50,Exceeds 50% zero threshold (79.11% zeros) and represents non-emotional syntactic/structural rarity.
+en_permission_density,G,81.006,1511.0,removed_high_zero_gt50,Exceeds 50% zero threshold (81.01% zeros) and represents non-emotional syntactic/structural rarity.
+en_future_density,G,68.642,2520.0,removed_high_zero_gt50,Exceeds 50% zero threshold (68.64% zeros) and represents non-emotional syntactic/structural rarity.
+en_past_density,G,76.342,2699.0,removed_high_zero_gt50,Exceeds 50% zero threshold (76.34% zeros) and represents non-emotional syntactic/structural rarity.
+en_conditional_density,G,83.478,1466.0,removed_high_zero_gt50,Exceeds 50% zero threshold (83.48% zeros) and represents non-emotional syntactic/structural rarity.
+en_contrast_density,G,77.769,1481.0,removed_high_zero_gt50,Exceeds 50% zero threshold (77.77% zeros) and represents non-emotional syntactic/structural rarity.
+en_causal_density,G,83.54,1358.0,removed_high_zero_gt50,Exceeds 50% zero threshold (83.54% zeros) and represents non-emotional syntactic/structural rarity.
+en_consequence_density,G,91.34,1038.0,removed_high_zero_gt50,Exceeds 50% zero threshold (91.34% zeros) and represents non-emotional syntactic/structural rarity.
+en_additive_density,G,48.598,3980.0,removed_irrelevant_mechanics,"Surface formatting, punctuation, word-length mechanics, or redundant length token count not directly measuring emotion."
+en_positive_frame_density,G,87.048,1449.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=87.05%, nunique=1449); preserved separately for sensitivity comparison."
+en_negative_frame_density,G,94.532,1128.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=94.53%, nunique=1128); preserved separately for sensitivity comparison."
+en_thanks_density,G,91.1,1166.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=91.10%, nunique=1166); preserved separately for sensitivity comparison."
+en_confrontation_density,G,98.196,785.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=98.20%, nunique=785); preserved separately for sensitivity comparison."
+en_cooperation_density,G,87.57,1338.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=87.57%, nunique=1338); preserved separately for sensitivity comparison."
+en_evidence_density,G,90.927,1579.0,removed_high_zero_gt50,Exceeds 50% zero threshold (90.93% zeros) and represents non-emotional syntactic/structural rarity.
+en_comparison_density,G,84.47,2143.0,removed_high_zero_gt50,Exceeds 50% zero threshold (84.47% zeros) and represents non-emotional syntactic/structural rarity.
+en_polite_address_density,G,55.727,4751.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=55.73%, nunique=4751); preserved separately for sensitivity comparison."
+en_emphasis_density,G,91.186,1023.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=91.19%, nunique=1023); preserved separately for sensitivity comparison."
+en_intensifier_density,G,87.428,1369.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=87.43%, nunique=1369); preserved separately for sensitivity comparison."
+en_downtoner_density,G,97.281,696.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=97.28%, nunique=696); preserved separately for sensitivity comparison."
+en_negation_first_third,G,81.1,524.0,removed_high_zero_gt50,Exceeds 50% zero threshold (81.10% zeros) and represents non-emotional syntactic/structural rarity.
+en_negation_last_third,G,78.278,601.0,removed_high_zero_gt50,Exceeds 50% zero threshold (78.28% zeros) and represents non-emotional syntactic/structural rarity.
+en_hedge_first_third,G,94.367,335.0,removed_high_zero_gt50,Exceeds 50% zero threshold (94.37% zeros) and represents non-emotional syntactic/structural rarity.
+en_hedge_last_third,G,94.554,360.0,removed_high_zero_gt50,Exceeds 50% zero threshold (94.55% zeros) and represents non-emotional syntactic/structural rarity.
+en_question_sentence_fraction,G,77.66,206.0,removed_high_zero_gt50,Exceeds 50% zero threshold (77.66% zeros) and represents non-emotional syntactic/structural rarity.
+en_exclamation_sentence_fraction,G,88.554,117.0,removed_high_zero_gt50,Exceeds 50% zero threshold (88.55% zeros) and represents non-emotional syntactic/structural rarity.
+en_question_last_quarter,G,81.462,46.0,removed_high_zero_gt50,Exceeds 50% zero threshold (81.46% zeros) and represents non-emotional syntactic/structural rarity.
+en_exclamation_last_quarter,G,90.22,32.0,removed_high_zero_gt50,Exceeds 50% zero threshold (90.22% zeros) and represents non-emotional syntactic/structural rarity.
+en_word_bigram_repetition,G,53.393,11135.0,removed_high_zero_gt50,Exceeds 50% zero threshold (53.39% zeros) and represents non-emotional syntactic/structural rarity.
+en_negative_positive_frame_ratio,G,0.0,52.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_negative_high_arousal_fraction,H,60.392,3695.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=60.39%, nunique=3695); preserved separately for sensitivity comparison."
+ctx_positive_high_arousal_fraction,H,37.806,5149.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_extreme_negative_fraction,H,49.831,4608.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_extreme_positive_fraction,H,22.232,8229.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_high_arousal_fraction,H,29.314,6411.0,removed_duplicate_col,"Exact mathematical duplicate of nrc_A_fraction_above_060 (r = 1.000, max diff < 1e-6)."
+ctx_valence_std_high_arousal,H,45.879,361266.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_arousal_mean_negative,H,0.091,98767.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_arousal_mean_positive,H,0.0,240325.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_valence_abs_neutral_q90,H,1.378,18653.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_arousal_abs_neutral_q90,H,1.26,18623.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_lexical_emotional_magnitude_mean,H,1.091,591395.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_valence_abs_adjacent_change,H,5.624,353414.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_arousal_abs_adjacent_change,H,5.5,346033.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_emotional_run_mean,H,12.108,2434.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_emotional_run_max,H,12.108,14.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_emotional_word_density_first_third,H,27.143,3070.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_emotional_word_density_last_third,H,26.63,2968.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_emotional_first_last_gap,H,29.217,3635.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_negation_scope_hit_fraction,H,62.84,4906.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=62.84%, nunique=4906); preserved separately for sensitivity comparison."
+ctx_negation_scope_positive_fraction,H,72.758,2459.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=72.76%, nunique=2459); preserved separately for sensitivity comparison."
+ctx_negation_scope_negative_fraction,H,83.737,1459.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=83.74%, nunique=1459); preserved separately for sensitivity comparison."
+ctx_negation_scope_valence_mean,H,0.001,49430.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_negation_scope_arousal_mean,H,0.006,48262.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_intensifier_scope_hit_fraction,H,87.712,2162.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=87.71%, nunique=2162); preserved separately for sensitivity comparison."
+ctx_intensifier_scope_magnitude_mean,H,88.097,13243.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=88.10%, nunique=13243); preserved separately for sensitivity comparison."
+ctx_before_exclamation_arousal_mean,H,0.013,13605.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_after_question_valence_mean,H,0.0,19579.0,kept_primary_emotional,"Low-sparsity (<=50% zeros) affective, contextual emotion, or core discourse feature."
+ctx_mixed_valence_local_fraction,H,59.194,2065.0,preserved_rare_emotional,"Rare emotional or binary cue (zeros=59.19%, nunique=2065); preserved separately for sensitivity comparison."
