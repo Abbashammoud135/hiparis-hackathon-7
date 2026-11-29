@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Emotion in Parliament — Hi!ckathon #7</title>
-<meta name="description" content="Measuring the valence and arousal of 1.24 million parliamentary speeches without labels. Hi!ckathon #7, AI & Democracy.">
+<meta name="description" content="On which topics is emotion rising in parliament? Valence and arousal of ~120,000 speeches in four chambers, 1996-2024. Hi!ckathon #7, AI & Democracy, team 60.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -106,6 +106,11 @@ td.num,th.num{text-align:right}
 .links{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.6rem 0}
 .btn{display:inline-block;padding:.65rem 1.1rem;border-radius:6px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}
+figure{margin:2rem 0;max-width:46rem}
+figure img{width:100%;height:auto;display:block;border:1px solid var(--rule);border-radius:6px}
+figcaption{font-size:.875rem;color:var(--muted);margin-top:.5rem}
+.figs2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;max-width:none}
+.figs2 figure{margin:0 0 2rem;max-width:none}
 footer{border-top:1px solid var(--rule);margin-top:3rem;padding-top:1.4rem;font-size:.875rem;color:var(--muted)}
 footer p{max-width:none}
 
@@ -118,7 +123,7 @@ footer p{max-width:none}
   nav.toc a.sec.on{border-bottom-color:var(--accent)}
   .hero{grid-template-columns:1fr;min-height:0;padding-top:1.5rem}
   .hero .plane{max-width:420px}
-  .two,.grid3{grid-template-columns:1fr}
+  .two,.grid3,.figs2{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
 }
 @media (max-width:520px){.stats{grid-template-columns:1fr}}
@@ -127,7 +132,7 @@ footer p{max-width:none}
 <body>
 <div class="shell">
   <nav class="toc" aria-label="Sections">
-    <a class="brand" href="#top">Emotion in Parliament<span>Hi!ckathon #7, team TEAM_NAME</span></a>
+    <a class="brand" href="#top">Emotion in Parliament<span>Hi!ckathon #7, team 60</span></a>
     <ol>
       <li><a class="sec" href="#problem">The problem</a></li>
       <li><a class="sec" href="#data">The data</a></li>
@@ -147,8 +152,8 @@ footer p{max-width:none}
         <p class="lede">Some topics are emotional by nature. We looked for the ones becoming more emotional than their subject explains, across ten themes, four chambers and three decades of parliamentary speeches.</p>
         <ul class="facts">
           <li><b>1.24 M</b> speeches</li>
-          <li><b>4</b> chambers, 3 languages</li>
-          <li><b>1988–2026</b></li>
+          <li><b>4</b> chambers, 2 languages</li>
+          <li><b>~120k</b> analysed</li>
           <li><b>10</b> themes</li>
         </ul>
       </div>
@@ -199,7 +204,7 @@ footer p{max-width:none}
     <!-- ===================== DATA ===================== -->
     <section id="data" aria-labelledby="h-data">
       <h2 id="h-data">The data</h2>
-      <p>Speeches from four chambers, balanced by design: each chamber contributes the same number of speeches, plus Italian speeches for comparison.</p>
+      <p>Speeches from four chambers, balanced by design: each chamber contributes the same number of speeches. For the analysis we drew a uniform sample of 30,000 speeches of 20 words or more per chamber (~120,000 in total), in French and English.</p>
       <table>
         <thead><tr><th>Chamber</th><th>Period</th><th class="num">Speeches</th></tr></thead>
         <tbody>
@@ -207,7 +212,6 @@ footer p{max-width:none}
           <tr><td><span class="dot" style="background:var(--senat)"></span>French Senate</td><td>1996–2026</td><td class="num">310,677</td></tr>
           <tr><td><span class="dot" style="background:var(--uk)"></span>UK House of Commons</td><td>1988–2019</td><td class="num">310,677</td></tr>
           <tr><td><span class="dot" style="background:var(--us)"></span>US Congress</td><td>1994–2024</td><td class="num">310,677</td></tr>
-          <tr><td><span class="dot" style="background:var(--italy)"></span>Italian Parliament</td><td>2006 onward</td><td class="num">comparison only</td></tr>
         </tbody>
       </table>
       <p>Each speech comes with its text, date and 214 pre-computed measures of style, vocabulary and rhetoric.</p>
@@ -230,15 +234,15 @@ footer p{max-width:none}
       <h2 id="h-task2">Our approach</h2>
       <p>Immigration will always run hotter than budget procedure. So instead of comparing themes with each other, we compare each theme with itself: its usual emotional level in a given chamber, and how far each year departs from it.</p>
       <ol class="steps">
-        <li><b>Tag themes.</b> Each speech is matched to the ten themes using the provided keyword dictionaries in its own language. Terms flagged as ambiguous need extra context before they count.</li>
-        <li><b>Score every speech</b> for valence and arousal on one shared scale, so chambers can be compared.</li>
-        <li><b>Remove what the topic explains.</b> TODO: describe the control (theme and chamber baselines, speech length, speaker role…).</li>
+        <li><b>Tag themes.</b> The organisers’ keyword dictionaries (French terms for the French chambers, English for the UK and US; ambiguous terms left out) label about 30% of the speeches. These labelled speeches then train a classifier on top of a small pretrained multilingual language model, which gives every speech a vector of ten theme probabilities, including speeches with no keyword. A speech gets a theme only if the model is at least 50% sure (46% of the sample); on held-out speeches it agrees with the keywords 68% of the time (chance: 10%).</li>
+        <li><b>Score every speech</b> for valence (negative → positive) and arousal (calm → agitated) with the NRC-VAD emotion lexicon: the average score of its words, from 0 to 1, with 0.5 as neutral.</li>
+        <li><b>Remove what the topic explains.</b> Scores are standardised within each chamber (French and English texts are not on the same footing). For each theme and year we subtract the theme’s usual level in that chamber, so immigration is not penalised for always running hotter than the budget, and the chamber’s overall level that year, so a general rise does not count as a theme-specific one.</li>
         <li><b>Track the residual over time</b> for each theme and chamber. A theme “heats up” when its residual emotionality rises year after year.</li>
       </ol>
 
       <div class="explorer">
         <h3>Explore by chamber <span class="flag" id="ph-flag">Placeholder values</span></h3>
-        <p class="note">Each cell is a theme in one year. Red means more emotional than that theme usually is in this chamber, blue means calmer. Hover or tap a cell for details.</p>
+        <p class="note">Each cell is a theme in one year (3-year rolling mean), net of the theme’s usual level and of the chamber’s yearly trend, in standard deviations. Red means more heated (more agitated, or more negative) than usual, blue calmer. Grey: fewer than 20 speeches. Hover or tap a cell for details.</p>
         <div class="controls" role="group" aria-label="Chamber">
           <button class="chip" data-src="assemblee" aria-pressed="true">National Assembly</button>
           <button class="chip" data-src="senat" aria-pressed="false">Senate</button>
@@ -257,10 +261,27 @@ footer p{max-width:none}
 
     <section id="findings" aria-labelledby="h-findings">
       <h2 id="h-findings">What we found</h2>
+      <figure>
+        <img src="figures/theme_valence_arousal.png" alt="Scatter plot of the ten themes by mean valence and mean arousal. Immigration is the most negative theme, international affairs and defence the most agitated, institutions and public finances negative but calm, economy and Europe the most positive." loading="lazy">
+        <figcaption>Emotional profile of the ten themes, all years and chambers together.</figcaption>
+      </figure>
+      <div class="figs2">
+        <figure>
+          <img src="figures/theme_valence_time.png" alt="Mean valence of each theme by year, 1996 to 2024. Immigration stays the lowest and drops sharply after 2020; health drops in 2020 and 2021." loading="lazy">
+          <figcaption>Valence of each theme over time (same colours as above).</figcaption>
+        </figure>
+        <figure>
+          <img src="figures/theme_arousal_time.png" alt="Mean arousal of each theme by year, 1996 to 2024. Arousal rises for every theme; international affairs and defence stays the highest." loading="lazy">
+          <figcaption>Arousal of each theme over time (same colours as above).</figcaption>
+        </figure>
+      </div>
       <ul class="limits">
-        <li><b>TODO: finding 1</b>e.g. which theme heats up the most, by how much, in which chamber.</li>
-        <li><b>TODO: finding 2</b>e.g. a theme that stays calm despite its subject.</li>
-        <li><b>TODO: finding 3</b>e.g. whether the trend holds in every parliament.</li>
+        <li><b>Agitation is rising on every topic.</b>Since 1996 the arousal of all ten themes has gone up: parliamentary language as a whole is becoming more agitated, consistent with growing polarisation.</li>
+        <li><b>Immigration is the most negative topic, and it is getting worse.</b>Its valence is the lowest of all themes throughout, and drops sharply after 2020.</li>
+        <li><b>Foreign affairs and defence is by far the most agitated topic,</b>driven by wars and terrorism.</li>
+        <li><b>Health turned negative with COVID.</b>Its valence drops in 2020–2021.</li>
+        <li><b>Institutions and public finances are negative but calm:</b>critical, technical debate rather than anger.</li>
+        <li><b>Beyond the topic itself,</b>the most robust rise in anger is health in the French chambers and climate and energy in the US Congress: they hold with both keyword-based and model-based themes. Other trends depend on the method and should be read with caution.</li>
       </ul>
     </section>
 
@@ -270,11 +291,11 @@ footer p{max-width:none}
       <div class="grid3">
         <div>
           <h3>Frugal</h3>
-          <p>Theme tagging is keyword matching and the trend analysis is a set of averages and regressions: everything runs on a laptop CPU, with no large model to train. TODO: runtime.</p>
+          <p>No large model is trained. Keyword matching takes about 7 minutes for 1.24 M speeches; a small pretrained multilingual model (MiniLM, 118 M parameters) encodes the 120,000-speech sample in about 6 minutes on a laptop; the classifier and the trend analysis take seconds.</p>
         </div>
         <div>
           <h3>Robust</h3>
-          <p>A trend only counts if it survives the topic control and shows up over several consecutive years, not in a single unusual session. TODO: other checks (length, speaker role…).</p>
+          <p>A trend only counts if it survives the topic control and shows up over several consecutive years, not in a single unusual session. We also correct for speech length, and check that results hold with two theme methods (keywords, model) and two anger measures (our scores, the share of negative high-arousal words).</p>
         </div>
         <div>
           <h3>Fair across chambers</h3>
@@ -287,10 +308,10 @@ footer p{max-width:none}
     <section id="limits" aria-labelledby="h-limits">
       <h2 id="h-limits">Limits and next steps</h2>
       <ul class="limits">
-        <li><b>Emotion scores are estimates.</b>Valence and arousal come from a model, not from human annotation, so small year-to-year moves should be read with caution.</li>
+        <li><b>Emotion scores are estimates.</b>Valence and arousal come from a word lexicon, not from human annotation. Averaging over words pulls every speech towards the middle: every theme stays slightly positive (above 0.5) on average, so differences are relative and small, and year-to-year moves should be read with caution.</li>
         <li><b>Translation sits between us and the speech.</b>Most measures are computed on an English translation, which can flatten emotion differently in each language.</li>
         <li><b>Words are not tone.</b>Applause, laughter and interruptions appear only as transcript markers; delivery, irony and context are invisible.</li>
-        <li><b>Keywords are blunt.</b>A theme dictionary catches a mention, not whether the speech is about that theme.</li>
+        <li><b>Themes are imperfect.</b>Keywords catch a mention, not whether the speech is about that theme, and the model agrees with them only 68% of the time. Speeches with no clear theme (54% of the sample) are left out.</li>
         <li><b>Next:</b>score the Italian speeches for a fifth comparison, and test whether shifts line up with elections and crises.</li>
       </ul>
     </section>
@@ -300,14 +321,17 @@ footer p{max-width:none}
       <h2 id="h-team">Team</h2>
       <div class="team">
         <div><b>Paul Rivaud</b><span>École des Ponts ParisTech</span></div>
-        <div><b>TODO Name</b><span>School</span></div>
-        <div><b>TODO Name</b><span>School</span></div>
-        <div><b>TODO Name</b><span>School</span></div>
+        <div><b>Abbas Hammoud</b><span>Télécom Paris</span></div>
+        <div><b>Arthur Le Gal</b><span>École Centrale de Lyon</span></div>
+        <div><b>Bilal Ben Moussa</b><span>École des Ponts ParisTech</span></div>
+        <div><b>Félicité Yvert</b><span>Télécom Paris</span></div>
       </div>
       <div class="links">
-        <a class="btn" href="TODO_REPO_URL">Code on GitHub</a>
-        <a class="btn ghost" href="TODO_PAPER_URL">Scientific paper (PDF)</a>
-        <a class="btn ghost" href="TODO_WHITEBOOK_URL">White Book (PDF)</a>
+        <a class="btn" href="https://github.com/Abbashammoud135/hiparis-hackathon-7">Code on GitHub</a>
+        <!-- TODO: add once final
+        <a class="btn ghost" href="paper.pdf">Scientific paper (PDF)</a>
+        <a class="btn ghost" href="white_book.pdf">White Book (PDF)</a>
+        -->
       </div>
       <footer>
         <p>Built for Hi!ckathon #7, AI &amp; Democracy, organised by <a href="https://www.hi-paris.fr">Hi! PARIS</a> at ENSTA, 27–30 November 2026. Theme guided by Prof. Yann Algan (HEC Paris). Code shared under the <a href="https://github.com/hi-paris">Hi!ckathon #7 repository</a>.</p>
@@ -324,10 +348,13 @@ footer p{max-width:none}
    of residual emotionality (in standard deviations, ~ -2..2).
    Set PLACEHOLDER = false once real values are in.
    ============================================================ */
-const PLACEHOLDER = true;
+const PLACEHOLDER = false;
 const THEMES = ["Economy & jobs","Public finances","Pensions & welfare","Immigration & asylum","Europe & sovereignty","Climate & energy","Health & pandemic","Institutions & democracy","Foreign affairs & defence","Digital, AI & media"];
-const RANGES = {assemblee:[2007,2024],senat:[1996,2026],uk:[1988,2019],us:[1994,2024]};
-let HEAT = null; // e.g. HEAT = {assemblee:{arousal:[[...],...],valence:[[...],...]}, ...}
+// Real values: src/theme_classifier.py sample, NRC scores standardised within each chamber,
+// excess = theme-year mean - theme mean - (year mean - chamber mean), 3-year rolling mean;
+// valence is sign-flipped so that red = more negative. null = fewer than 20 speeches.
+const RANGES = {"assemblee": [2007, 2024], "senat": [1996, 2026], "uk": [1989, 2019], "us": [1994, 2024]};
+let HEAT = {"assemblee":{"arousal":[[-0.094,-0.083,-0.083,0.014,0.033,0.045,0.096,0.074,0.054,-0.007,0.058,0.038,-0.041,-0.081,-0.08,-0.014,0.028,0.073],[0.203,0.125,0.015,-0.051,-0.017,-0.021,-0.001,0.0,-0.022,-0.021,-0.081,-0.05,0.005,0.034,0.079,0.037,0.073,0.037],[0.062,0.081,0.075,0.089,0.007,-0.013,-0.049,-0.035,-0.017,-0.074,0.002,-0.024,0.012,-0.001,-0.062,-0.035,-0.096,-0.045],[null,null,0.074,0.016,-0.058,-0.068,0.005,0.022,0.07,-0.049,-0.034,-0.108,-0.077,-0.012,-0.127,-0.042,-0.028,0.133],[null,0.031,-0.005,0.053,0.021,0.102,0.018,-0.041,-0.111,0.007,0.054,0.087,0.128,0.113,0.062,-0.064,-0.074,-0.06],[null,-0.251,-0.19,-0.093,0.048,0.128,0.143,0.072,-0.037,-0.096,-0.161,-0.071,-0.007,0.055,0.031,0.035,-0.029,-0.065],[-0.118,-0.122,-0.051,-0.033,0.019,-0.062,-0.073,-0.094,-0.046,0.013,0.028,0.024,0.063,0.091,0.073,-0.013,-0.066,-0.046],[0.068,0.082,0.179,0.094,0.075,0.034,-0.008,0.004,-0.046,0.021,-0.039,-0.023,-0.067,-0.065,-0.084,-0.041,-0.016,0.032],[null,0.01,-0.101,-0.106,-0.268,-0.139,-0.139,-0.001,0.066,0.195,0.177,0.133,null,-0.047,-0.005,-0.08,0.023,-0.005],[null,0.028,0.082,0.056,0.069,-0.024,-0.071,-0.086,-0.075,-0.003,0.062,0.114,0.096,0.022,0.058,-0.013,0.006,-0.095]],"valence":[[0.067,0.004,0.013,0.0,0.037,-0.028,-0.005,-0.027,0.044,0.02,0.04,0.009,0.029,0.05,0.026,-0.02,-0.066,-0.058],[-0.039,-0.012,-0.026,-0.093,-0.106,-0.051,0.021,0.013,-0.046,-0.017,0.029,0.081,0.1,0.048,0.036,0.021,0.014,-0.01],[0.158,0.216,0.163,0.146,-0.04,-0.013,-0.101,-0.015,-0.132,-0.128,-0.135,0.037,0.062,0.093,-0.018,-0.016,-0.075,-0.088],[null,null,0.077,-0.001,-0.082,-0.184,-0.079,-0.01,0.049,-0.013,0.016,-0.024,-0.049,-0.088,0.069,0.094,0.23,0.18],[null,0.032,-0.028,-0.045,0.006,0.091,0.031,0.034,0.033,0.042,0.024,-0.012,0.051,-0.061,-0.059,-0.074,-0.043,-0.065],[null,-0.082,-0.133,-0.05,-0.138,-0.124,-0.159,-0.133,-0.093,-0.019,0.08,0.166,0.02,0.023,-0.042,0.062,0.008,0.018],[-0.374,-0.353,-0.309,-0.171,-0.079,-0.035,0.024,0.091,0.096,-0.052,-0.143,-0.194,-0.035,0.018,0.196,0.098,0.114,-0.009],[0.135,0.113,0.119,0.118,0.189,0.177,0.09,-0.002,-0.015,-0.015,-0.036,-0.075,-0.098,-0.108,-0.114,-0.075,-0.025,0.023],[null,0.066,0.023,-0.022,0.039,0.052,0.179,0.101,0.145,0.127,0.029,-0.012,null,-0.276,-0.268,-0.197,0.031,0.173],[null,0.039,0.019,-0.019,-0.162,-0.181,-0.146,-0.037,-0.014,-0.116,-0.119,-0.108,0.006,0.04,0.035,0.073,-0.013,-0.023]]},"senat":{"arousal":[[-0.174,-0.126,-0.118,-0.045,-0.132,-0.149,-0.042,0.101,0.038,0.07,0.07,0.066,-0.021,-0.053,-0.019,-0.001,0.024,0.055,0.088,-0.042,-0.026,-0.056,0.095,0.081,0.159,0.07,0.014,-0.006,0.042,0.099,null],[-0.106,-0.076,-0.069,-0.053,-0.075,-0.03,0.065,0.128,0.068,-0.011,-0.046,-0.047,-0.036,-0.028,0.046,0.082,0.146,0.115,0.073,-0.049,-0.048,-0.018,0.04,-0.021,-0.082,-0.079,0.011,0.038,-0.008,-0.078,null],[null,null,null,-0.114,-0.126,0.063,-0.076,-0.041,-0.027,-0.002,-0.033,-0.113,-0.074,0.011,0.068,0.052,null,-0.189,-0.161,-0.091,-0.008,null,0.027,0.016,0.159,0.164,0.216,0.169,0.112,0.093,null],[null,0.169,0.169,null,null,null,0.226,0.226,null,null,0.074,0.074,null,0.082,null,-0.048,null,0.376,null,-0.26,null,null,0.069,0.069,null,-0.037,null,-0.296,null,-0.012,null],[null,null,null,null,null,null,null,0.062,null,0.136,null,null,-0.079,-0.026,-0.008,-0.024,-0.078,-0.053,null,0.129,0.129,null,-0.146,-0.146,null,-0.036,null,null,null,0.232,null],[null,null,null,null,null,null,null,null,0.156,0.06,-0.011,null,-0.158,-0.186,-0.009,0.064,null,0.035,0.074,0.0,-0.027,-0.142,-0.042,-0.03,0.012,-0.002,-0.016,0.063,-0.011,-0.117,-0.26],[null,null,-0.359,null,null,null,0.095,0.023,0.033,-0.025,-0.027,-0.08,null,0.093,0.013,0.049,null,null,null,-0.045,-0.123,-0.007,-0.035,0.053,0.02,-0.012,0.021,-0.026,0.034,0.019,0.06],[0.139,0.142,0.13,0.106,0.107,0.069,0.036,-0.001,-0.036,-0.079,-0.068,0.038,0.109,0.1,0.017,0.01,0.006,0.039,0.016,0.045,0.029,0.013,-0.044,-0.001,-0.032,-0.004,-0.05,-0.053,-0.075,-0.082,-0.034],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.281,null,null,null],[null,null,null,null,-0.112,null,null,-0.148,-0.148,null,0.006,null,0.13,0.059,-0.061,-0.083,-0.078,0.056,0.118,0.247,0.271,null,-0.035,-0.077,-0.127,-0.063,-0.088,-0.129,null,0.162,null]],"valence":[[-0.197,-0.109,-0.076,-0.106,-0.17,-0.016,0.044,0.133,0.05,0.073,0.018,-0.043,-0.056,-0.03,-0.095,-0.102,-0.078,-0.068,-0.007,-0.027,0.074,0.066,0.076,0.067,0.02,0.05,0.057,0.074,0.021,-0.001,null],[-0.382,-0.345,-0.314,-0.159,-0.088,-0.175,-0.162,-0.134,0.039,0.028,-0.007,-0.017,0.057,0.02,-0.042,-0.114,-0.063,-0.039,0.006,0.099,0.11,0.119,0.116,0.183,0.244,0.157,0.096,0.014,0.045,0.058,null],[null,null,null,-0.145,-0.203,-0.029,-0.114,0.018,0.048,0.031,0.053,0.066,0.151,0.104,-0.002,-0.112,null,0.069,0.03,0.125,0.01,null,-0.005,0.055,0.08,0.111,0.072,0.134,0.089,0.105,null],[null,-0.305,-0.305,null,null,null,0.253,0.253,null,null,-0.117,-0.117,null,-0.094,null,0.146,null,0.0,null,0.003,null,null,-0.026,-0.026,null,-0.294,null,0.136,null,0.128,null],[null,null,null,null,null,null,null,-0.32,null,-0.207,null,null,0.017,0.035,0.073,0.006,0.012,-0.037,null,0.112,0.112,null,0.043,0.043,null,0.16,null,null,null,0.121,null],[null,null,null,null,null,null,null,null,0.205,0.232,0.268,null,0.253,0.182,-0.006,-0.066,null,-0.055,-0.136,-0.118,-0.09,-0.02,0.027,-0.11,-0.044,-0.053,0.042,0.069,0.07,0.096,0.048],[null,null,0.012,null,null,null,-0.029,-0.047,0.02,0.003,-0.007,0.055,null,0.134,0.11,0.236,null,null,null,-0.068,-0.066,-0.142,-0.08,0.022,0.16,0.146,0.103,-0.017,-0.039,-0.085,-0.042],[0.424,0.354,0.283,0.15,0.121,0.02,0.011,-0.052,-0.096,-0.121,-0.062,-0.045,-0.011,-0.077,-0.031,0.014,0.01,-0.007,-0.045,-0.004,0.031,0.053,0.033,-0.048,-0.116,-0.132,-0.069,-0.026,0.027,0.063,0.104],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,-0.161,null,null,null],[null,null,null,null,-0.029,null,null,-0.003,-0.003,null,0.041,null,0.135,0.148,0.129,0.027,-0.048,0.022,0.179,0.129,0.068,null,-0.116,-0.146,-0.092,0.023,0.033,-0.039,null,0.022,null]]},"uk":{"arousal":[[0.136,0.084,0.03,-0.03,-0.045,0.002,0.041,0.119,0.108,0.136,0.032,0.012,-0.107,-0.129,-0.208,-0.115,-0.093,-0.019,-0.0,0.024,0.019,-0.032,-0.018,-0.032,0.021,0.011,0.058,0.026,0.068,0.013,0.004],[-0.093,-0.218,-0.302,null,0.189,0.153,0.015,-0.098,-0.107,-0.156,0.015,-0.005,null,0.274,0.22,0.133,0.015,0.041,0.1,0.088,0.119,0.166,0.151,-0.007,-0.057,0.035,0.147,0.079,-0.011,-0.091,null],[0.041,0.041,null,0.032,0.168,0.289,null,-0.049,-0.058,-0.009,-0.016,0.012,-0.072,-0.092,-0.068,0.028,0.005,0.011,-0.023,-0.041,-0.061,-0.021,0.14,0.113,0.031,-0.025,-0.049,0.032,-0.038,0.042,0.027],[-0.195,null,-0.14,null,null,null,-0.088,-0.088,null,null,-0.062,-0.09,-0.051,-0.239,-0.162,-0.127,0.039,0.006,0.109,0.049,0.107,0.04,0.177,0.103,0.075,-0.105,-0.063,0.007,0.054,0.01,-0.072],[0.029,0.067,0.121,0.073,0.037,0.077,0.113,0.139,0.046,0.066,0.04,0.103,0.074,0.129,0.176,0.175,0.152,0.031,0.005,-0.033,-0.013,0.03,-0.015,-0.007,-0.046,-0.049,-0.092,-0.144,-0.141,-0.133,-0.112],[-0.045,-0.052,-0.159,null,null,null,null,null,null,null,null,null,null,null,null,0.046,0.071,0.181,0.032,0.02,-0.116,null,-0.122,-0.019,0.062,0.118,-0.019,-0.074,null,null,0.23],[0.127,0.136,0.07,-0.067,-0.135,-0.182,-0.098,0.004,0.066,0.18,0.12,0.102,0.065,0.049,-0.017,-0.016,-0.089,-0.069,-0.136,-0.111,-0.017,-0.044,-0.043,-0.07,-0.09,-0.092,-0.137,-0.012,0.081,0.147,0.147],[0.038,0.054,0.023,0.069,0.042,-0.01,-0.028,-0.04,0.073,0.038,0.052,0.021,0.089,0.084,0.112,0.035,0.069,0.002,0.031,-0.06,-0.06,-0.092,-0.058,-0.035,-0.007,0.003,0.015,0.033,0.04,0.053,0.04],[-0.133,-0.105,0.012,0.006,0.017,-0.018,0.033,0.101,0.064,0.1,0.048,0.086,0.03,0.076,0.034,0.004,-0.035,0.006,0.088,0.11,0.057,-0.001,-0.05,-0.061,-0.11,-0.093,-0.04,0.048,0.028,0.029,0.002],[null,null,null,null,null,null,null,null,null,null,-0.05,null,null,-0.27,-0.27,null,null,0.068,null,-0.129,null,-0.108,-0.062,-0.034,0.045,0.101,0.094,0.025,0.08,0.119,0.242]],"valence":[[-0.023,0.013,0.11,0.116,0.112,0.123,0.013,0.017,-0.024,0.001,-0.04,-0.041,0.058,0.052,0.1,0.039,0.065,-0.028,-0.08,-0.089,0.034,0.108,0.152,0.026,-0.013,-0.06,-0.084,-0.156,-0.137,-0.076,0.01],[-0.031,-0.01,0.07,null,0.293,0.102,0.049,-0.013,0.043,0.008,-0.097,-0.088,null,0.003,-0.091,-0.209,-0.168,-0.064,0.023,0.076,0.067,0.078,-0.023,0.001,-0.149,-0.095,-0.162,0.063,0.116,0.234,null],[-0.048,-0.048,null,0.042,0.014,0.044,null,0.056,0.012,-0.061,0.076,0.018,-0.075,-0.196,-0.129,-0.175,-0.077,-0.011,0.09,0.052,0.013,-0.011,0.027,0.094,0.196,0.048,-0.066,-0.213,-0.119,0.013,0.096],[0.121,null,-0.022,null,null,null,-0.171,-0.171,null,null,-0.156,-0.135,0.016,-0.042,0.009,0.033,0.179,0.264,0.273,0.222,0.088,0.053,-0.048,-0.034,0.018,0.204,0.183,0.076,-0.126,-0.084,-0.094],[-0.004,-0.04,-0.089,-0.058,0.037,0.187,0.142,0.127,0.025,0.056,0.021,0.021,-0.041,-0.155,-0.208,-0.168,-0.124,-0.022,-0.028,0.017,-0.016,-0.006,-0.004,-0.01,-0.059,-0.068,-0.057,0.014,0.049,0.099,0.091],[-0.211,-0.007,0.064,null,null,null,null,null,null,null,null,null,null,null,null,-0.219,-0.074,-0.115,-0.007,-0.07,0.061,null,-0.124,0.002,0.025,-0.063,-0.062,0.005,null,null,0.089],[-0.073,-0.043,-0.089,-0.165,-0.157,-0.109,0.179,0.255,0.214,0.062,-0.059,0.01,-0.056,-0.001,-0.036,0.068,-0.066,-0.09,-0.157,-0.024,-0.012,-0.039,-0.063,-0.017,0.082,0.074,0.089,0.094,0.126,0.041,-0.038],[0.172,0.1,0.098,0.007,-0.006,-0.125,-0.145,-0.116,-0.059,0.015,0.012,0.04,0.012,0.009,0.012,-0.053,-0.095,-0.123,-0.064,-0.018,-0.029,-0.018,0.026,0.08,0.076,0.03,0.02,-0.008,0.02,-0.066,-0.062],[0.056,0.006,-0.007,0.01,-0.028,-0.104,-0.106,-0.075,-0.032,-0.066,-0.06,-0.068,-0.072,0.016,-0.019,0.064,0.06,0.051,0.046,-0.054,-0.04,-0.101,-0.075,-0.091,-0.081,-0.017,0.065,0.145,0.089,0.108,0.089],[null,null,null,null,null,null,null,null,null,null,-0.367,null,null,-0.0,-0.0,null,null,0.198,null,-0.22,null,-0.024,-0.035,0.008,-0.023,-0.07,-0.015,0.009,0.086,-0.016,-0.095]]},"us":{"arousal":[[0.117,0.104,0.127,0.073,0.03,0.051,0.084,-0.02,-0.065,-0.157,-0.121,-0.213,-0.188,-0.074,0.021,0.036,0.023,-0.009,0.012,0.006,0.016,0.003,null,0.161,0.161,null,null,-0.015,null,null,null],[0.074,0.097,0.165,0.216,0.165,0.053,-0.113,-0.064,-0.045,-0.032,-0.125,-0.071,-0.038,-0.012,0.005,0.04,0.134,0.133,0.109,0.041,-0.006,-0.014,-0.043,-0.047,-0.14,-0.053,0.01,0.098,0.001,-0.173,-0.223],[-0.129,-0.051,0.028,0.09,0.064,0.137,0.137,null,0.028,0.028,null,-0.2,-0.116,-0.069,0.003,-0.028,-0.015,0.075,0.106,0.146,0.039,0.031,0.002,0.027,null,null,null,null,null,null,0.177],[null,0.105,0.089,0.015,null,null,null,0.055,null,0.083,null,-0.008,0.019,-0.102,null,-0.12,null,null,null,null,null,-0.099,null,null,null,0.163,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[-0.224,-0.148,-0.177,null,null,0.11,0.177,0.224,null,-0.034,null,-0.194,-0.074,0.037,0.126,0.106,null,-0.21,-0.227,-0.207,-0.179,-0.137,null,0.083,null,null,null,null,null,0.215,null],[0.267,0.174,0.136,0.068,0.145,0.147,0.172,0.124,0.052,-0.061,-0.12,-0.124,-0.045,0.016,-0.057,-0.109,-0.155,-0.161,-0.082,-0.157,-0.145,-0.119,-0.089,-0.125,-0.231,-0.175,-0.111,0.002,0.017,0.011,-0.027],[null,-0.026,null,null,null,null,null,null,null,0.116,null,0.157,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[0.063,0.065,-0.015,-0.105,-0.108,-0.032,0.058,0.037,-0.015,0.003,0.045,0.045,0.032,0.034,0.084,0.082,0.061,0.013,-0.017,-0.069,-0.057,-0.094,-0.066,-0.073,-0.039,-0.095,-0.135,-0.172,-0.205,-0.194,-0.211],[null,null,null,null,null,null,null,null,null,null,null,null,null,0.038,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]],"valence":[[0.042,0.08,0.162,0.176,0.09,-0.114,-0.137,-0.051,0.069,0.107,0.077,0.1,-0.032,0.009,0.068,0.234,0.208,0.254,0.223,0.083,-0.209,-0.399,null,-0.448,-0.448,null,null,0.181,null,null,null],[-0.084,-0.115,-0.133,-0.13,-0.114,-0.096,-0.089,-0.068,-0.043,-0.065,-0.036,0.009,0.099,0.098,0.089,0.118,0.097,0.024,-0.016,0.024,0.044,0.12,0.115,0.135,0.072,0.144,0.091,0.147,0.093,0.161,0.085],[0.125,0.189,0.123,0.074,0.074,0.123,0.174,null,0.056,0.056,null,-0.075,-0.157,-0.254,-0.112,0.048,0.18,0.102,0.154,-0.093,-0.176,-0.366,-0.197,-0.088,null,null,null,null,null,null,-0.531],[null,0.046,0.116,0.231,null,null,null,-0.098,null,-0.024,null,-0.285,-0.204,-0.084,null,-0.461,null,null,null,null,null,0.137,null,null,null,0.095,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[0.1,0.011,-0.031,null,null,-0.324,-0.231,-0.176,null,-0.072,null,-0.011,-0.097,-0.044,-0.022,0.101,null,0.251,0.187,0.295,0.24,0.331,null,0.013,null,null,null,null,null,0.193,null],[0.03,0.068,0.05,0.076,0.056,0.218,0.122,0.113,0.026,0.067,0.016,-0.139,-0.16,-0.081,-0.035,-0.151,-0.277,-0.224,-0.164,-0.199,-0.159,-0.176,0.027,0.022,0.134,0.073,0.068,0.159,0.261,0.286,0.269],[null,-0.032,null,null,null,null,null,null,null,-0.081,null,-0.046,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],[-0.029,-0.047,-0.08,-0.122,-0.054,-0.0,0.107,0.062,0.031,0.028,0.044,0.065,0.063,-0.04,-0.077,-0.121,0.001,-0.033,-0.006,0.032,0.187,0.207,0.121,-0.001,-0.04,-0.048,-0.006,-0.106,-0.109,-0.101,0.002],[null,null,null,null,null,null,null,null,null,null,null,null,null,-0.275,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]]}};
 
 /* ---------- placeholder generator (deterministic, clearly flagged) ---------- */
 function rng(seed){return()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646}}
@@ -361,7 +388,7 @@ document.querySelectorAll("main section[id]").forEach(s=>io.observe(s));
 (function(){
   const svg=document.getElementById("heat"),tip=document.getElementById("tip");
   let src="assemblee",dim="arousal";
-  const color=v=>{const t=Math.max(-1,Math.min(1,v/2));const a=[38,67,196],w=[244,245,247],h=[180,42,53];const c=t<0?a:h,k=Math.abs(t);
+  const color=v=>{if(v===null)return"#e4e6eb";const t=Math.max(-1,Math.min(1,v/0.3));const a=[38,67,196],w=[244,245,247],h=[180,42,53];const c=t<0?a:h,k=Math.abs(t);
     return`rgb(${w.map((x,i)=>Math.round(x+(c[i]-x)*k)).join(",")})`};
   function draw(){
     const [a,b]=RANGES[src],years=b-a+1,data=HEAT[src][dim];
@@ -369,12 +396,12 @@ document.querySelectorAll("main section[id]").forEach(s=>io.observe(s));
     svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
     let g="";
     THEMES.forEach((th,t)=>{g+=`<text x="${left-10}" y="${top+t*ch+ch/2+4}" text-anchor="end" font-size="12.5" fill="#1c1f26">${th}</text>`;
-      data[t].forEach((v,k)=>{g+=`<rect x="${left+k*cw}" y="${top+t*ch}" width="${cw-2}" height="${ch-2}" rx="2" fill="${color(v)}" data-t="${t}" data-y="${a+k}" data-v="${v.toFixed(2)}" tabindex="-1"/>`})});
+      data[t].forEach((v,k)=>{g+=`<rect x="${left+k*cw}" y="${top+t*ch}" width="${cw-2}" height="${ch-2}" rx="2" fill="${color(v)}" data-t="${t}" data-y="${a+k}" data-v="${v===null?"":v.toFixed(2)}" tabindex="-1"/>`})});
     for(let y=a;y<=b;y++){if((y-a)%(years>25?5:3)===0)g+=`<text x="${left+(y-a)*cw+cw/2}" y="${H-10}" text-anchor="middle" font-size="11.5" fill="#5e6472">${y}</text>`}
     svg.innerHTML=g;
   }
   svg.addEventListener("pointermove",e=>{const r=e.target.closest("rect");if(!r){tip.style.opacity=0;return}
-    const v=+r.dataset.v;tip.innerHTML=`<b>${THEMES[r.dataset.t]}</b>, ${r.dataset.y}<br>${v>=0?"+":""}${v.toFixed(2)} σ vs. usual${PLACEHOLDER?"<br><i>placeholder</i>":""}`;
+    const v=+r.dataset.v;tip.innerHTML=r.dataset.v===""?`<b>${THEMES[r.dataset.t]}</b>, ${r.dataset.y}<br>too few speeches`:`<b>${THEMES[r.dataset.t]}</b>, ${r.dataset.y}<br>${v>=0?"+":""}${v.toFixed(2)} σ vs. usual`;
     tip.style.left=Math.min(innerWidth-260,e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px";tip.style.opacity=1});
   svg.addEventListener("pointerleave",()=>tip.style.opacity=0);
   document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
