@@ -78,31 +78,6 @@ th{font-weight:600;color:var(--muted);font-size:.85rem}
 td.num,th.num{text-align:right}
 .dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.5rem;vertical-align:.05em}
 
-/* ---------- tries (a real sequence) ---------- */
-.tries{list-style:none;margin:2.5rem 0 0;padding:0;counter-reset:t;max-width:46rem}
-.tries>li{position:relative;padding:0 0 2.6rem 3.4rem;counter-increment:t}
-.tries>li::before{content:counter(t);position:absolute;left:0;top:-.1rem;width:2.1rem;height:2.1rem;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:.95rem;background:var(--paper);z-index:1}
-.tries>li::after{content:"";position:absolute;left:1.02rem;top:2rem;bottom:0;width:2px;background:var(--rule)}
-.tries>li:last-child::after{display:none}
-.tries>li.pending::before{border-style:dashed;color:var(--muted);border-color:var(--muted)}
-.tries h3{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3rem .9rem}
-.score{font-size:.85rem;font-weight:600;padding:.12rem .55rem;border-radius:99px;background:var(--wash);color:var(--ink);white-space:nowrap}
-.score.good{background:#e6ebfb;color:var(--accent)}
-.learned{font-size:.95rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:.9rem;margin-top:.6rem}
-.formula{font-size:1.05rem;padding:.9rem 1.1rem;background:var(--wash);border-radius:6px;overflow-x:auto;white-space:nowrap;margin:.6rem 0 1rem;max-width:var(--measure)}
-.formula i{font-style:italic}
-
-/* ---------- CCC widget ---------- */
-.ccc{margin:2.4rem 0 1rem;padding:1.6rem;border:1px solid var(--rule);border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) 15rem;gap:1.8rem;max-width:52rem}
-.ccc svg{width:100%;height:auto;display:block}
-.ccc .ctl{display:flex;flex-direction:column;gap:1rem}
-.ccc label{font-size:.9rem;font-weight:600;display:flex;justify-content:space-between}
-.ccc label output{font-weight:500;color:var(--muted)}
-.ccc input[type=range]{width:100%;accent-color:var(--accent)}
-.ccc .out{border-top:1px solid var(--rule);padding-top:.8rem}
-.ccc .out strong{font-size:2.4rem;font-weight:800;letter-spacing:-.03em;display:block;line-height:1}
-.ccc .out span{font-size:.85rem;color:var(--muted)}
-
 /* ---------- heatmap ---------- */
 .explorer{margin:2rem 0}
 .controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
@@ -143,10 +118,10 @@ footer p{max-width:none}
   nav.toc a.sec.on{border-bottom-color:var(--accent)}
   .hero{grid-template-columns:1fr;min-height:0;padding-top:1.5rem}
   .hero .plane{max-width:420px}
-  .two,.grid3,.ccc{grid-template-columns:1fr}
+  .two,.grid3{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
 }
-@media (max-width:520px){.stats{grid-template-columns:1fr}.tries>li{padding-left:2.9rem}}
+@media (max-width:520px){.stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -156,8 +131,8 @@ footer p{max-width:none}
     <ol>
       <li><a class="sec" href="#problem">The problem</a></li>
       <li><a class="sec" href="#data">The data</a></li>
-      <li><a class="sec" href="#task1">Task 1: scoring</a></li>
-      <li><a class="sec" href="#task2">Task 2: themes</a></li>
+      <li><a class="sec" href="#task2">Our approach</a></li>
+      <li><a class="sec" href="#findings">Findings</a></li>
       <li><a class="sec" href="#frugal">Frugal, robust, fair</a></li>
       <li><a class="sec" href="#limits">Limits</a></li>
       <li><a class="sec" href="#team">Team</a></li>
@@ -168,13 +143,13 @@ footer p{max-width:none}
     <!-- ===================== HERO ===================== -->
     <section class="hero" aria-labelledby="h-hero">
       <div>
-        <h1 id="h-hero">How heated is the chamber?</h1>
-        <p class="lede">We gave every parliamentary speech two numbers: how positive it is, and how intense it is. With no labelled examples to learn from, we built the score ourselves, then used it to find where political emotion is rising.</p>
+        <h1 id="h-hero">Which debates are heating up?</h1>
+        <p class="lede">Some topics are emotional by nature. We looked for the ones becoming more emotional than their subject explains, across ten themes, four chambers and three decades of parliamentary speeches.</p>
         <ul class="facts">
           <li><b>1.24 M</b> speeches</li>
           <li><b>4</b> chambers, 3 languages</li>
           <li><b>1988–2026</b></li>
-          <li><b>0</b> training labels</li>
+          <li><b>10</b> themes</li>
         </ul>
       </div>
       <svg class="plane" viewBox="0 0 400 400" role="img" aria-labelledby="plane-t plane-d">
@@ -214,34 +189,28 @@ footer p{max-width:none}
         <div><strong>×2</strong><span>share of anger in French political conversations on X since 2018</span></div>
       </div>
       <p class="note">Sources: Algan, Subtil &amp; Renault, <i>La fièvre parlementaire</i> (2025); Algan &amp; Renault, <i>La France sous nos tweets</i>. As presented at the Hi!ckathon #7 opening.</p>
-      <p>Before anyone can study that shift across countries and decades, they need a measurement that is consistent, cheap and explainable. That is what the challenge asked for, in two parts.</p>
-      <div class="two">
-        <div class="task">
-          <h3>Task 1: predict emotionality</h3>
-          <p>Score each speech on valence and arousal, both in [0, 1]. Ranked by Lin’s concordance correlation (CCC) on a hidden test target, with only ten submissions per leaderboard.</p>
-        </div>
-        <div class="task">
-          <h3>Task 2: answer a societal question</h3>
-          <p>We chose: on which topics is emotionality rising, beyond what the topic alone explains? Ten themes are defined by keyword dictionaries in French, English and Italian.</p>
-        </div>
+      <p>But a rise in emotion can mean two very different things. Parliament may be talking more about subjects that are heated by nature, or the same subjects may be debated with more heat than before. Only the second points to a change in how democracy deliberates.</p>
+      <div class="task">
+        <h3>Our question</h3>
+        <p>On which topics is emotionality increasing, beyond what the topic alone explains, and does the answer hold in every parliament?</p>
       </div>
     </section>
 
     <!-- ===================== DATA ===================== -->
     <section id="data" aria-labelledby="h-data">
       <h2 id="h-data">The data</h2>
-      <p>Speeches from four chambers, balanced by design: each source contributes the same number of speeches. The test set covers the same periods as training, so the split is random rather than over time.</p>
+      <p>Speeches from four chambers, balanced by design: each chamber contributes the same number of speeches, plus Italian speeches for comparison.</p>
       <table>
-        <thead><tr><th>Chamber</th><th>Period</th><th class="num">Train</th><th class="num">Test</th></tr></thead>
+        <thead><tr><th>Chamber</th><th>Period</th><th class="num">Speeches</th></tr></thead>
         <tbody>
-          <tr><td><span class="dot" style="background:var(--assemblee)"></span>French National Assembly</td><td>2007–2024</td><td class="num">217,474</td><td class="num">93,203</td></tr>
-          <tr><td><span class="dot" style="background:var(--senat)"></span>French Senate</td><td>1996–2026</td><td class="num">217,474</td><td class="num">93,203</td></tr>
-          <tr><td><span class="dot" style="background:var(--uk)"></span>UK House of Commons</td><td>1988–2019</td><td class="num">217,474</td><td class="num">93,203</td></tr>
-          <tr><td><span class="dot" style="background:var(--us)"></span>US Congress</td><td>1994–2024</td><td class="num">217,474</td><td class="num">93,203</td></tr>
-          <tr><td><span class="dot" style="background:var(--italy)"></span>Italian Parliament</td><td>2006 onward</td><td class="num" colspan="2">comparison only, no target</td></tr>
+          <tr><td><span class="dot" style="background:var(--assemblee)"></span>French National Assembly</td><td>2007–2024</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--senat)"></span>French Senate</td><td>1996–2026</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--uk)"></span>UK House of Commons</td><td>1988–2019</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--us)"></span>US Congress</td><td>1994–2024</td><td class="num">310,677</td></tr>
+          <tr><td><span class="dot" style="background:var(--italy)"></span>Italian Parliament</td><td>2006 onward</td><td class="num">comparison only</td></tr>
         </tbody>
       </table>
-      <p>Each speech comes with its text and 214 pre-computed measures. None of them is the answer, and no speech in training carries a valence or arousal label.</p>
+      <p>Each speech comes with its text, date and 214 pre-computed measures of style, vocabulary and rhetoric.</p>
       <table>
         <thead><tr><th>Family</th><th>What it measures</th><th class="num">Columns</th></tr></thead>
         <tbody>
@@ -256,69 +225,13 @@ footer p{max-width:none}
       <p class="note">Lexicon, embedding, discourse and context measures are computed on an English translation of each speech. That matters for cross-country comparisons; see <a href="#limits">Limits</a>.</p>
     </section>
 
-    <!-- ===================== TASK 1 ===================== -->
-    <section id="task1" aria-labelledby="h-task1">
-      <h2 id="h-task1">Task 1: building a score with no labels</h2>
-      <p>Three constraints shaped everything. There is no training target, so nothing can be fitted directly. The metric punishes a wrong mean or a wrong spread as hard as a wrong ranking. And each leaderboard only gives ten looks at the truth. Here is how our approach evolved.</p>
-
-      <ol class="tries">
-        <li>
-          <h3>Start from the lexicon <span class="score">Valence CCC 0.27</span></h3>
-          <p>The obvious baseline: take the average NRC valence and arousal of the words in each speech and rescale to [0, 1]. It scored 0.27 on valence, the same as many other teams, which told us this is the floor everyone reaches first.</p>
-          <p class="learned">A word list sees “not good” as positive and ignores everything a speech does beyond its vocabulary.</p>
-        </li>
-        <li>
-          <h3>Read the metric before modelling</h3>
-          <p>Lin’s CCC combines three things: correlation, matching means and matching spreads.</p>
-          <div class="formula">CCC = 2 <i>ρ σ<sub>x</sub> σ<sub>y</sub></i> / ( <i>σ<sub>x</sub></i>² + <i>σ<sub>y</sub></i>² + ( <i>μ<sub>x</sub> − μ<sub>y</sub></i> )² )</div>
-          <p>So a well-ranked score with the wrong scale still loses. Two submissions of the same signal at two different spreads give two linear equations in the unknown target mean and variance. We used that to recover the scale of the hidden target instead of guessing it.</p>
-          <p class="learned">Try it below: perfect ranking, wrong spread, and the score collapses.</p>
-        </li>
-        <li>
-          <h3>Find out what the target really is</h3>
-          <p>The target’s name, <i>chunks weighted mean</i>, describes how a language model is applied to long texts: cut into 512-token chunks, scored chunk by chunk, averaged by length. The feature dictionary also skips a whole family, which is likely where that model’s outputs were removed. Both point to a text model, not a word list.</p>
-          <p class="learned">Word-based features can only approximate a model that reads sentences.</p>
-        </li>
-        <li>
-          <h3>Denoise the lexicon with context <span class="score" data-todo>CCC: TODO</span></h3>
-          <p>A lexicon average is noisy, and noisier the fewer emotion words a speech contains: 15% of speeches have three or fewer. We treated it as a noisy measurement of true emotion and pulled it towards what the rest of the speech predicts, harder when the speech is short.</p>
-          <ul class="steps">
-            <li><b>Summarise context.</b> Non-lexical measures (embedding, style, pronouns, framing) compressed by PCA into 20 components, keeping 72% of the variance.</li>
-            <li><b>Find regimes.</b> A Gaussian mixture splits speeches into 12 regimes chosen by BIC: one almost entirely US Congress, two almost entirely French, procedural one-liners, and so on.</li>
-            <li><b>Shrink per regime.</b> A Fay-Herriot small-area model estimates, in each regime and without labels, how much to trust the lexicon versus the context.</li>
-          </ul>
-          <div class="formula">E[θ<sub>i</sub>] = <i>w<sub>i</sub></i> x̄<sub>i</sub> + (1 − <i>w<sub>i</sub></i>) <i>z<sub>i</sub>β</i>,&nbsp;&nbsp; <i>w<sub>i</sub></i> = τ² / (τ² + σ²/<i>n<sub>i</sub></i>)</div>
-          <p>The lexicon keeps a median weight of 0.52 for valence and 0.40 for arousal, falling to 0.19 and 0.13 for the noisiest tenth of speeches. The result stays correlated at 0.92 and 0.89 with the raw lexicon: a cleaner version of the same signal.</p>
-        </li>
-        <li class="pending">
-          <h3>Final model <span class="score">In progress</span></h3>
-          <p class="muted">Our final approach is still running. This section will describe it and its leaderboard scores.</p>
-        </li>
-      </ol>
-
-      <div class="ccc" aria-labelledby="ccc-t">
-        <div>
-          <h3 id="ccc-t">Why scale matters</h3>
-          <p class="note" style="margin-bottom:.6rem">Grey is the true distribution of emotion. Blue is a prediction. Move the sliders.</p>
-          <svg id="ccc-svg" viewBox="0 0 520 220" role="img" aria-label="Two distribution curves, the truth and the prediction"></svg>
-        </div>
-        <div class="ctl">
-          <div><label for="r">Correlation <output id="r-o">0.80</output></label><input id="r" type="range" min="0" max="1" step="0.01" value="0.8"></div>
-          <div><label for="s">Prediction spread <output id="s-o">×1.00</output></label><input id="s" type="range" min="0.1" max="2.5" step="0.01" value="1"></div>
-          <div><label for="m">Mean offset <output id="m-o">0.00 σ</output></label><input id="m" type="range" min="-1.5" max="1.5" step="0.01" value="0"></div>
-          <div class="out"><strong id="ccc-v">0.80</strong><span>resulting CCC</span></div>
-        </div>
-      </div>
-    </section>
-
     <!-- ===================== TASK 2 ===================== -->
     <section id="task2" aria-labelledby="h-task2">
-      <h2 id="h-task2">Task 2: where is emotionality rising?</h2>
-      <p>Some topics are emotional by nature: immigration will always run hotter than budget procedure. The real question is which themes are becoming more emotional than their subject alone would predict, and whether that happens in every chamber.</p>
-      <h3>How we approached it</h3>
+      <h2 id="h-task2">Our approach</h2>
+      <p>Immigration will always run hotter than budget procedure. So instead of comparing themes with each other, we compare each theme with itself: its usual emotional level in a given chamber, and how far each year departs from it.</p>
       <ol class="steps">
         <li><b>Tag themes.</b> Each speech is matched to the ten themes using the provided keyword dictionaries in its own language. Terms flagged as ambiguous need extra context before they count.</li>
-        <li><b>Score every speech</b> with our Task 1 model, so all chambers share one scale.</li>
+        <li><b>Score every speech</b> for valence and arousal on one shared scale, so chambers can be compared.</li>
         <li><b>Remove what the topic explains.</b> TODO: describe the control (theme and chamber baselines, speech length, speaker role…).</li>
         <li><b>Track the residual over time</b> for each theme and chamber. A theme “heats up” when its residual emotionality rises year after year.</li>
       </ol>
@@ -340,7 +253,10 @@ footer p{max-width:none}
         <div class="legend"><span>Calmer than usual</span><span class="bar"></span><span>More heated than usual</span></div>
       </div>
 
-      <h3>What we found</h3>
+    </section>
+
+    <section id="findings" aria-labelledby="h-findings">
+      <h2 id="h-findings">What we found</h2>
       <ul class="limits">
         <li><b>TODO: finding 1</b>e.g. which theme heats up the most, by how much, in which chamber.</li>
         <li><b>TODO: finding 2</b>e.g. a theme that stays calm despite its subject.</li>
@@ -354,15 +270,15 @@ footer p{max-width:none}
       <div class="grid3">
         <div>
           <h3>Frugal</h3>
-          <p>The denoising model runs on CPU. Fitting takes about three minutes on 547,000 speeches; scoring 10,000 speeches takes seconds.</p>
+          <p>Theme tagging is keyword matching and the trend analysis is a set of averages and regressions: everything runs on a laptop CPU, with no large model to train. TODO: runtime.</p>
         </div>
         <div>
           <h3>Robust</h3>
-          <p>Rescaling is frozen at fit time, so a speech gets the same score whether it is scored alone or with the whole test set. Few leaderboard-tuned parameters limit overfitting to the public split.</p>
+          <p>A trend only counts if it survives the topic control and shows up over several consecutive years, not in a single unusual session. TODO: other checks (length, speaker role…).</p>
         </div>
         <div>
           <h3>Fair across chambers</h3>
-          <p>The same pipeline scores all four chambers. Regime-specific noise estimates keep short procedural speeches from being read as cold or neutral by default.</p>
+          <p>Each chamber is compared with its own baseline, and themes are tagged with dictionaries in each speech’s own language, so no parliament is judged by another’s habits.</p>
         </div>
       </div>
     </section>
@@ -371,7 +287,7 @@ footer p{max-width:none}
     <section id="limits" aria-labelledby="h-limits">
       <h2 id="h-limits">Limits and next steps</h2>
       <ul class="limits">
-        <li><b>No labels, so no offline validation.</b>Every check against the truth costs one of ten leaderboard submissions, shown to two decimals only.</li>
+        <li><b>Emotion scores are estimates.</b>Valence and arousal come from a model, not from human annotation, so small year-to-year moves should be read with caution.</li>
         <li><b>Translation sits between us and the speech.</b>Most measures are computed on an English translation, which can flatten emotion differently in each language.</li>
         <li><b>Words are not tone.</b>Applause, laughter and interruptions appear only as transcript markers; delivery, irony and context are invisible.</li>
         <li><b>Keywords are blunt.</b>A theme dictionary catches a mention, not whether the speech is about that theme.</li>
@@ -439,29 +355,6 @@ document.querySelectorAll("main section[id]").forEach(s=>io.observe(s));
   function step(ts){if(!t0)t0=ts;const u=((ts-t0)%dur)/dur*(path.length-1);const i=Math.floor(u),f=u-i,e=f<.5?2*f*f:1-Math.pow(-2*f+2,2)/2;
     const [x1,y1]=path[i],[x2,y2]=path[i+1];const x=x1+(x2-x1)*e,y=y1+(y2-y1)*e;p.setAttribute("cx",x);p.setAttribute("cy",y);p.setAttribute("fill",col(x,y));requestAnimationFrame(step)}
   requestAnimationFrame(step);
-})();
-
-/* ---------- CCC widget ---------- */
-(function(){
-  const svg=document.getElementById("ccc-svg"),R=document.getElementById("r"),S=document.getElementById("s"),M=document.getElementById("m");
-  const W=520,H=220,base=190,xs=v=>W/2+v*70;
-  const pdf=(x,mu,sd)=>Math.exp(-.5*((x-mu)/sd)**2)/(sd*Math.sqrt(2*Math.PI));
-  function curve(mu,sd){let d="";for(let i=0;i<=200;i++){const x=-3.6+i*7.2/200;const y=base-pdf(x,mu,sd)*150;d+=(i?"L":"M")+xs(x).toFixed(1)+" "+Math.max(8,y).toFixed(1)}return d}
-  function draw(){
-    const r=+R.value,s=+S.value,m=+M.value;
-    const ccc=2*r*s/(1+s*s+m*m);
-    document.getElementById("r-o").textContent=r.toFixed(2);
-    document.getElementById("s-o").textContent="×"+s.toFixed(2);
-    document.getElementById("m-o").textContent=(m>=0?"+":"")+m.toFixed(2)+" σ";
-    document.getElementById("ccc-v").textContent=ccc.toFixed(2);
-    svg.innerHTML=`<line x1="10" y1="${base}" x2="${W-10}" y2="${base}" stroke="#dfe2e8"/>
-      <path d="${curve(0,1)} L${xs(3.6)} ${base} L${xs(-3.6)} ${base}Z" fill="#1c1f26" opacity=".08"/>
-      <path d="${curve(0,1)}" fill="none" stroke="#5e6472" stroke-width="2"/>
-      <path d="${curve(m,s)}" fill="none" stroke="#2643c4" stroke-width="2.5"/>
-      <text x="${xs(0)}" y="212" text-anchor="middle" font-size="12" fill="#5e6472">truth</text>
-      <text x="${Math.min(W-30,Math.max(30,xs(m)))}" y="${Math.max(20,base-pdf(m,m,s)*150-8)}" text-anchor="middle" font-size="12" font-weight="600" fill="#2643c4">prediction</text>`;
-  }
-  [R,S,M].forEach(el=>el.addEventListener("input",draw));draw();
 })();
 
 /* ---------- heatmap ---------- */
